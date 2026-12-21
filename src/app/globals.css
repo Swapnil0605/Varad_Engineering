@@ -92,3 +92,50 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Studio lighting, cast shadow, and subtle metallic sheen for CAD product showcases */
+.cad-studio-stage {
+  background: radial-gradient(circle at 46% 32%, #ffffff 0%, #f8fafc 58%, #eaf0f7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -18px 34px -24px rgba(15, 23, 42, 0.12);
+}
+
+.cad-shine-sweep {
+  position: relative;
+}
+
+.cad-shine-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 58%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cad-shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -75%;
+  width: 55%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 42%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(255, 255, 255, 0.18) 58%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.group:hover .cad-shine-sweep::after,
+.cad-shine-sweep:hover::after {
+  left: 135%;
+}

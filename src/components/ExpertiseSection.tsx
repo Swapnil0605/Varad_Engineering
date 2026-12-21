@@ -14,42 +14,42 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
       id: 'connectors',
       title: 'Electrical Connectors',
       shortTitle: 'Electrical Connectors',
-      image: '/images/catalog_extracted/page_01_1428x1009.png',
+      image: '/images/catalog_extracted/page_01_1428x1009.jpeg',
       alt: 'Varad Engineering Electrical Connectors'
     },
     {
       id: 'suspension-tension',
       title: 'Suspension & Tension Hardware',
       shortTitle: 'Suspension & Tension Hardware',
-      image: '/images/catalog_extracted/page_35_1467x1037.png',
+      image: '/images/catalog_extracted/page_35_1467x1037.jpeg',
       alt: 'Varad Engineering Suspension & Tension Hardware'
     },
     {
       id: 'clamps',
       title: 'Clamps & Support Systems',
       shortTitle: 'Clamps & Support Systems',
-      image: '/images/catalog_extracted/page_15_1431x1105.png',
+      image: '/images/catalog_extracted/page_15_1431x1105.jpeg',
       alt: 'Varad Engineering Clamps & Support Systems'
     },
     {
       id: 'earthing',
       title: 'Earthing Components',
       shortTitle: 'Earthing Components',
-      image: '/images/catalog_extracted/page_39_1458x1031.png',
+      image: '/images/catalog_extracted/page_39_1458x1031.jpeg',
       alt: 'Varad Engineering Earthing Components'
     },
     {
       id: 'terminals',
       title: 'Terminal Connections & Equipment Hardware',
       shortTitle: 'Terminal Connections & Equipment Hardware',
-      image: '/images/catalog_extracted/page_18_1431x1104.png',
+      image: '/images/catalog_extracted/page_18_1431x1104.jpeg',
       alt: 'Varad Engineering Terminal Connections & Equipment Hardware'
     },
     {
       id: 'custom',
       title: 'Custom Engineering Solutions',
       shortTitle: 'Custom Engineering Solutions',
-      image: '/images/catalog_extracted/page_29_1431x1104.png',
+      image: '/images/catalog_extracted/page_29_1431x1104.jpeg',
       alt: 'Varad Engineering Custom Engineering Solutions'
     }
   ];

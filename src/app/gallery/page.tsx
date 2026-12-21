@@ -252,7 +252,7 @@ export default function GalleryPage() {
                   aria-label={`Inspect ${product.name}`}
                 >
                   {/* Card Viewport for Image (Consistent 4:3 Aspect Ratio) */}
-                  <div className="relative w-full aspect-[4/3] bg-[#f8fafc] flex items-center justify-center overflow-hidden p-2 sm:p-3 select-none">
+                  <div className="relative w-full aspect-[4/3] cad-studio-stage cad-shine-sweep flex items-center justify-center overflow-hidden p-2 sm:p-3 select-none">
                     {/* Product Image */}
                     <div className="relative w-full h-full flex items-center justify-center">
                       <Image
@@ -360,7 +360,7 @@ export default function GalleryPage() {
             </div>
 
             {/* Large Product Image with Previous/Next Controls */}
-            <div className="relative w-full h-64 sm:h-80 md:h-[380px] lg:h-[420px] bg-gradient-to-b from-slate-50 via-white to-slate-50 flex items-center justify-center p-4 sm:p-6 rounded-xl border border-slate-100 overflow-hidden select-none">
+            <div className="group relative w-full h-64 sm:h-80 md:h-[380px] lg:h-[420px] cad-studio-stage cad-shine-sweep shadow-[0_12px_28px_-14px_rgba(15,23,42,0.12)] flex items-center justify-center p-4 sm:p-6 rounded-xl border border-slate-200/70 overflow-hidden select-none">
               <div className="relative w-full h-full flex items-center justify-center">
                 <Image
                   src={getGalleryImage(selectedProduct)}

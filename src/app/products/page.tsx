@@ -326,7 +326,7 @@ function ProductsExplorer() {
                   {/* Left Side of Detail: Large Image Viewer & Thumbnails */}
                   <div className="md:col-span-6 space-y-4">
                     {/* Main image container */}
-                    <div className="relative aspect-[4/3] bg-[#F8FAFC] rounded-xl border border-slate-200/80 p-6 flex items-center justify-center overflow-hidden group">
+                    <div className="relative aspect-[4/3] cad-studio-stage cad-shine-sweep rounded-xl border border-slate-200/80 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.16)] p-6 flex items-center justify-center overflow-hidden group">
                       {activeImageSrc ? (
                         <>
                           <Image

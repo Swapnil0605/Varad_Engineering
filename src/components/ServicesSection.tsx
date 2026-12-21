@@ -106,7 +106,7 @@ export default function ServicesSection({ onSelectCategory }: ServicesSectionPro
             {/* Featured Product Image with smooth transition */}
             <div
               key={activeService.id}
-              className="relative w-full max-w-[420px] aspect-[4/3] flex items-center justify-center transition-all duration-500 transform animate-fade-in"
+              className="group relative w-full max-w-[420px] aspect-[4/3] cad-studio-stage cad-shine-sweep rounded-2xl border border-slate-200/75 p-4 shadow-[0_16px_36px_-14px_rgba(15,23,42,0.14)] flex items-center justify-center overflow-hidden transition-all duration-500 transform animate-fade-in"
             >
               <Image
                 src={activeService.featuredImage}
@@ -114,7 +114,7 @@ export default function ServicesSection({ onSelectCategory }: ServicesSectionPro
                 width={600}
                 height={450}
                 priority
-                className="max-h-[280px] sm:max-h-[320px] w-auto h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.06)]"
+                className="max-h-[280px] sm:max-h-[320px] w-auto h-auto object-contain drop-shadow-[0_14px_24px_rgba(15,23,42,0.14)] transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
           </div>
