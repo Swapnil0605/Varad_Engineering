@@ -1,17 +1,79 @@
 import React from 'react';
+import Image from 'next/image';
 
-const ORGANISATIONS = [
-  'Tata',
-  'Adani',
-  'MAHATRANSCO',
-  'MAHAVITARAN'
+interface OrganisationItem {
+  name: string;
+  logo: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizeClass: string;
+}
+
+const ORGANISATIONS: OrganisationItem[] = [
+  {
+    name: 'Tata',
+    logo: '/images/TATA.png',
+    alt: 'Tata logo',
+    width: 466,
+    height: 429,
+    sizeClass: 'h-[98px] sm:h-[114px] w-auto max-w-[165px]',
+  },
+  {
+    name: 'Adani',
+    logo: '/images/Adani.png',
+    alt: 'Adani logo',
+    width: 427,
+    height: 160,
+    sizeClass: 'w-[195px] sm:w-[230px] h-auto max-h-[92px] sm:max-h-[104px]',
+  },
+  {
+    name: 'MAHATRANSCO',
+    logo: '/images/MAHATRANSCO.jpg',
+    alt: 'MAHATRANSCO (Maharashtra State Electricity Transmission Co. Ltd.) logo',
+    width: 671,
+    height: 298,
+    sizeClass: 'w-[210px] sm:w-[245px] h-auto max-h-[100px] sm:max-h-[114px]',
+  },
+  {
+    name: 'MAHAVITARAN',
+    logo: '/images/MAHAVITRAN.png',
+    alt: 'MAHAVITARAN (Maharashtra State Electricity Distribution Co. Ltd.) logo',
+    width: 520,
+    height: 235,
+    sizeClass: 'w-[210px] sm:w-[245px] h-auto max-h-[100px] sm:max-h-[114px]',
+  },
 ];
+
+function LogoTrack({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div
+      className="flex items-center gap-5 sm:gap-6 pr-5 sm:pr-6 shrink-0"
+      aria-hidden={duplicate}
+    >
+      {ORGANISATIONS.map((org) => (
+        <div
+          key={`${org.name}-${duplicate ? 'dup' : 'primary'}`}
+          className="w-[250px] sm:w-[295px] h-[148px] sm:h-[172px] shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-xs px-6 py-5 flex items-center justify-center"
+        >
+          <Image
+            src={org.logo}
+            alt={duplicate ? '' : org.alt}
+            width={org.width}
+            height={org.height}
+            className={`${org.sizeClass} object-contain select-none`}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function CustomersUtilitiesSection() {
   return (
     <section
       id="customers-utilities"
-      className="py-14 sm:py-16 lg:py-20 bg-[#f8fafc] text-neutral-900 border-t border-slate-200/80"
+      className="py-14 sm:py-16 lg:py-20 bg-[#f8fafc] text-neutral-900 border-t border-slate-200/80 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading & Supporting Description */}
@@ -31,18 +93,16 @@ export default function CustomersUtilitiesSection() {
           </p>
         </div>
 
-        {/* Four Evenly Spaced Text-Only Organisation Blocks */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {ORGANISATIONS.map((name) => (
-            <div
-              key={name}
-              className="bg-white rounded-xl border border-slate-200/90 shadow-2xs px-6 py-7 sm:py-8 flex items-center justify-center text-center"
-            >
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B192C] font-sans">
-                {name}
-              </span>
-            </div>
-          ))}
+        {/* Continuous Horizontal Logo Slider */}
+        <div className="relative logo-marquee-wrapper overflow-hidden py-2">
+          {/* Subtle left/right fade masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-16 bg-gradient-to-r from-[#f8fafc] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-16 bg-gradient-to-l from-[#f8fafc] to-transparent z-10" />
+
+          <div className="animate-logo-marquee">
+            <LogoTrack />
+            <LogoTrack duplicate />
+          </div>
         </div>
       </div>
     </section>

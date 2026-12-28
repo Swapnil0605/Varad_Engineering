@@ -139,3 +139,30 @@
 .cad-shine-sweep:hover::after {
   left: 135%;
 }
+
+/* Continuous smooth logo marquee slider */
+@keyframes logoMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: logoMarquee 22s linear infinite;
+  will-change: transform;
+}
+
+.logo-marquee-wrapper:hover .animate-logo-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee {
+    animation: none;
+  }
+}
