@@ -5,7 +5,7 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 export const metadata: Metadata = {
   title: 'Varad Engineering | Electrical Connectors, Clamps & Substation Hardware',
   description:
-    'Established in 2003, Varad Engineering is a trusted Indian manufacturer of high-quality electrical clamps, connectors and custom-built engineering products for H.T./L.T./EHV transmission lines and substations. Tested & Approved by C.P.R.I. Bangalore.',
+    'Established in 2003, Varad Engineering is a manufacturer of Substation Clamps & Connectors, Substation Hardware and Transmission Line Hardware for 11 kV to 400 kV applications. MSETCL Approved Vendor.',
   keywords: [
     'Varad Engineering',
     'Electrical Connectors',
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     'Suspension Hardware',
     'Tension Hardware',
     'Power Transmission Hardware',
-    'EHV Substation Hardware',
+    'Substation Hardware',
     'Pune Electrical Manufacturer',
-    'CPRI Approved Clamps'
+    'MSETCL Approved Vendor'
   ],
   authors: [{ name: 'Varad Engineering' }],
   icons: {

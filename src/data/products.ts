@@ -82,7 +82,7 @@ export const CATEGORIES: CategoryInfo[] = [
     title: 'Custom Engineering Solutions',
     shortTitle: 'Custom Solutions',
     subtitle: 'Tailored Tooling & High-Voltage Hardware Fabrications',
-    description: 'Custom-built engineering hardware fabricated to precise utility specifications and technical drawings, tested and verified to C.P.R.I. standards.',
+    description: 'Custom-built engineering hardware fabricated to precise utility specifications and technical drawings. Applicable product test reports are available upon request.',
     keyProducts: ['U-Type Breaker Connecting Plates', 'Special Bimetallic Transition Clamps', 'Bespoke Substation Bus Adaptors'],
     materials: ['Aluminium', 'Copper', 'Brass', 'MS (HDGI)'],
     icon: 'Wrench'
@@ -118,6 +118,10 @@ export const PRODUCTS: Product[] = [
     description: 'High-conductivity aluminium 80 × 80 mm palm connector with 4-hole mounting pad for heavy-duty electrical conductor terminations.',
     application: 'Substation conductor termination to equipment terminal palms (H.T. / EHV).',
     image: '/images/products/substation-clamps/80-80-12.png',
+    gallery: [
+      '/images/products/substation-clamps/80-80-12.png',
+      '/images/catalog_extracted/page_01_1428x1009.jpeg'
+    ],
     specPage: 1,
     featured: true
   },
@@ -134,7 +138,7 @@ export const PRODUCTS: Product[] = [
     image: '/images/products/substation-clamps/100-100-12.png',
     gallery: [
       '/images/products/substation-clamps/100-100-12.png',
-      '/images/products/substation-clamps/100-100-20.png'
+      '/images/catalog_extracted/page_02_1428x1009.jpeg'
     ],
     specPage: 2,
     featured: false
@@ -150,6 +154,10 @@ export const PRODUCTS: Product[] = [
     description: 'High-ampacity 20mm thick palm connector (100 × 100 mm) for high thermal and fault current handling.',
     application: 'High-current transmission and EHV substation terminal interfaces.',
     image: '/images/products/substation-clamps/100-100-20.png',
+    gallery: [
+      '/images/products/substation-clamps/100-100-20.png',
+      '/images/catalog_extracted/page_03_1428x1009.jpeg'
+    ],
     specPage: 3,
     featured: false
   },
@@ -164,6 +172,10 @@ export const PRODUCTS: Product[] = [
     description: 'Heavy-duty 125 × 125 mm palm connector providing ultra-low contact resistance for maximum power transfer.',
     application: 'Large power transformer bushings and high-capacity circuit breaker terminals.',
     image: '/images/products/substation-clamps/125-125-20.png',
+    gallery: [
+      '/images/products/substation-clamps/125-125-20.png',
+      '/images/catalog_extracted/page_04_1428x1009.jpeg'
+    ],
     specPage: 4,
     featured: true
   },
@@ -178,6 +190,10 @@ export const PRODUCTS: Product[] = [
     description: 'Extruded parallel groove clamp with high-tensile hot-dip galvanized steel bolts for non-tension jumper loops and tap connections.',
     application: 'Tension tower jumper loops and electrical tap connections.',
     image: '/images/products/substation-clamps/pg_clamp.png',
+    gallery: [
+      '/images/products/substation-clamps/pg_clamp.png',
+      '/images/catalog_extracted/page_34_1428x1009.jpeg'
+    ],
     specPage: 34,
     featured: false
   },
@@ -206,6 +222,10 @@ export const PRODUCTS: Product[] = [
     description: 'Insulator cap-mounted clamping bracket supporting single rigid conductor lines on station post insulators.',
     application: 'Single conductor support on substation post insulators (BPI).',
     image: '/images/products/substation-clamps/support-clamp-single.png',
+    gallery: [
+      '/images/products/substation-clamps/support-clamp-single.png',
+      '/images/catalog_extracted/page_10_1428x1009.jpeg'
+    ],
     specPage: 10,
     featured: false
   },
@@ -220,6 +240,10 @@ export const PRODUCTS: Product[] = [
     description: 'Post insulator support clamp with slotted base mounting plate for dual bundled horizontal conductors.',
     application: 'Bus post insulator (BPI) mounting for twin conductor support.',
     image: '/images/products/substation-clamps/support-clamp-twin.png',
+    gallery: [
+      '/images/products/substation-clamps/support-clamp-twin.png',
+      '/images/catalog_extracted/page_09_1428x1009.jpeg'
+    ],
     specPage: 9,
     featured: true
   },
@@ -236,7 +260,7 @@ export const PRODUCTS: Product[] = [
     image: '/images/products/substation-clamps/t-twin-to-single.png',
     gallery: [
       '/images/products/substation-clamps/t-twin-to-single.png',
-      '/images/products/substation-clamps/t-twin-2-singaal-225-.png'
+      '/images/catalog_extracted/page_12_1307x923.jpeg'
     ],
     specPage: 12,
     featured: false
@@ -252,6 +276,10 @@ export const PRODUCTS: Product[] = [
     description: 'Dual bundled tee clamp connector (225mm spacing) for high-voltage multi-bundle substation junctions.',
     application: 'Twin bundle mainline to twin bundle tap branch.',
     image: '/images/products/substation-clamps/t-twin-2-twin-225-zebra.png',
+    gallery: [
+      '/images/products/substation-clamps/t-twin-2-twin-225-zebra.png',
+      '/images/catalog_extracted/page_13_1428x1009.jpeg'
+    ],
     specPage: 13,
     featured: true
   },
@@ -266,6 +294,10 @@ export const PRODUCTS: Product[] = [
     description: 'U-configuration terminal connector designed for secure equipment stud and bus pipe termination.',
     application: 'Substation equipment terminal interface and bus transitions.',
     image: '/images/products/substation-clamps/u-terminalips2.png',
+    gallery: [
+      '/images/products/substation-clamps/u-terminalips2.png',
+      '/images/catalog_extracted/page_14_1431x1105.jpeg'
+    ],
     specPage: 14,
     featured: true
   },
@@ -280,6 +312,10 @@ export const PRODUCTS: Product[] = [
     description: 'Specialized earth switch terminal clamp providing low-impedance short-circuit fault ground path.',
     application: 'Earthing switch terminal to overhead twin conductor.',
     image: '/images/products/substation-clamps/terminalconnectorearthswitch.png',
+    gallery: [
+      '/images/products/substation-clamps/terminalconnectorearthswitch.png',
+      '/images/catalog_extracted/page_27_1431x1104.jpeg'
+    ],
     specPage: 27,
     featured: false
   },
@@ -310,7 +346,8 @@ export const PRODUCTS: Product[] = [
     image: '/images/products/substation-clamps/ct_twin_stud_to_conductor.png',
     gallery: [
       '/images/products/substation-clamps/ct_twin_stud_to_conductor.png',
-      '/images/products/substation-clamps/rigid_type_ct_twin_stud.png'
+      '/images/products/substation-clamps/rigid_type_ct_twin_stud.png',
+      '/images/catalog_extracted/page_28_1431x1104.jpeg'
     ],
     specPage: 6,
     featured: false
@@ -344,6 +381,10 @@ export const PRODUCTS: Product[] = [
     description: 'Dead-end tension assembly with heavy-duty strain clamp, ball-eye, socket-clevis, and hardware fittings for terminating single conductor on substation structures.',
     application: 'Substation gantry tension and dead-end termination for single conductors.',
     image: '/images/products/substation-hardware/single to single tension hardware.png',
+    gallery: [
+      '/images/products/substation-hardware/single to single tension hardware.png',
+      '/images/catalog_extracted/page_37_1458x1031.jpeg'
+    ],
     specPage: 37,
     featured: true
   },
@@ -358,6 +399,10 @@ export const PRODUCTS: Product[] = [
     description: 'Complete suspension assembly with suspension clamp, socket eye, and ball link for flexible conductor suspension on substation gantries.',
     application: 'Substation gantry conductor suspension for single conductor string.',
     image: '/images/products/substation-hardware/single to single suspension hardware.png',
+    gallery: [
+      '/images/products/substation-hardware/single to single suspension hardware.png',
+      '/images/catalog_extracted/page_36_1542x1089.jpeg'
+    ],
     specPage: 36,
     featured: false
   },
@@ -398,6 +443,10 @@ export const PRODUCTS: Product[] = [
     description: 'Heavy-duty strain tension assembly with triangular yoke plate (225mm spacing) and dual compression strain clamps connecting a single anchor point to twin bundled conductors.',
     application: 'Substation gantry dead-end termination transitioning from structure anchor to twin bundle lines.',
     image: '/images/products/substation-hardware/single to twin tension hardware.png',
+    gallery: [
+      '/images/products/substation-hardware/single to twin tension hardware.png',
+      '/images/catalog_extracted/page_38_1516x1071.jpeg'
+    ],
     specPage: 38,
     featured: true
   },
@@ -412,6 +461,10 @@ export const PRODUCTS: Product[] = [
     description: 'Complete twin-conductor suspension assembly with triangular yoke plate and twin suspension clamps for supporting bundled conductors.',
     application: 'Substation twin conductor bundle suspension on support gantries.',
     image: '/images/products/substation-hardware/single to twin suspension hardware.png',
+    gallery: [
+      '/images/products/substation-hardware/single to twin suspension hardware.png',
+      '/images/catalog_extracted/page_35_1467x1037.jpeg'
+    ],
     specPage: 35,
     featured: true
   },
@@ -456,6 +509,10 @@ export const PRODUCTS: Product[] = [
     description: 'Hot-dip galvanized forged steel dead-end tension clamp for terminating optical ground wire (OPGW) or standard steel earthwire.',
     application: 'Transmission tower peak and substation gantry earthwire termination.',
     image: '/images/products/PHOTO EARTHWIRE HARDWARE/PHOTO EARTHWIRE HARDWARE/earth_wire_testion_clamp.png',
+    gallery: [
+      '/images/products/PHOTO EARTHWIRE HARDWARE/PHOTO EARTHWIRE HARDWARE/earth_wire_testion_clamp.png',
+      '/images/catalog_extracted/page_40_1565x1106.jpeg'
+    ],
     specPage: 40,
     featured: true
   },
@@ -483,6 +540,10 @@ export const PRODUCTS: Product[] = [
     description: 'High-flexibility tinned/bare copper braided bonding jumper with robust compression end terminals for grounding steel structures and equipment frames.',
     application: 'Substation equipment grounding, gate earthing, and structure bonding.',
     image: '/images/products/PHOTO EARTHWIRE HARDWARE/PHOTO EARTHWIRE HARDWARE/flexible_cu_earthbond.png',
+    gallery: [
+      '/images/products/PHOTO EARTHWIRE HARDWARE/PHOTO EARTHWIRE HARDWARE/flexible_cu_earthbond.png',
+      '/images/catalog_extracted/page_39_1458x1031.jpeg'
+    ],
     specPage: 39,
     featured: true
   },
@@ -692,7 +753,7 @@ export const PRODUCTS: Product[] = [
     category: 'suspension-tension',
     material: 'Forged Steel & Cast Aluminium (HDGI)',
     conductorRange: '0.4 Specification Conductors',
-    description: '0.4 rated single string suspension assembly engineered to specific clearance and mechanical rating standards for overhead lines.',
+    description: '0.4 specification single string suspension assembly configured for overhead transmission line clearance requirements.',
     application: '0.4 rated transmission line intermediate suspension points.',
     image: '/images/products/line-hardware/0.4 single  string for single suspension normal.jpg',
     subGroup: 'Line Hardware Assemblies',
@@ -819,8 +880,13 @@ export const PRODUCTS: Product[] = [
     material: 'Aluminium',
     conductorRange: 'MOOSE, MORCULLA, 400kV Quad Bundle',
     description: 'T-connector engineered to branch single conductor leads from quad-bundle conductor buses in 400kV substations.',
-    application: '400kV / 765kV substation busbar dropper connections.',
+    application: '400 kV substation busbar dropper connections.',
     image: '/images/products/400kv-clamps-connectors/t connector single to quad conductor.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/t connector single to quad conductor.png',
+      '/images/catalog_extracted/page_31_1431x1104.jpeg'
+    ],
+    specPage: 31,
     featured: false
   },
   {
@@ -899,6 +965,11 @@ export const PRODUCTS: Product[] = [
     description: 'Heavy-duty terminal connector engineered for 400kV earth switch assemblies to ensure reliable fault current dissipation.',
     application: '400kV earthing switch blade and structure ground connections.',
     image: '/images/products/400kv-clamps-connectors/terminalconnectorearthswitch.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/terminalconnectorearthswitch.png',
+      '/images/catalog_extracted/page_27_1431x1104.jpeg'
+    ],
+    specPage: 27,
     featured: false
   },
   {
@@ -912,6 +983,11 @@ export const PRODUCTS: Product[] = [
     description: 'Heavy aluminium U-shaped bridging adapter plate for high-current equipment terminal interconnection.',
     application: '400kV circuit breaker and isolator terminal bridging.',
     image: '/images/products/400kv-clamps-connectors/uconnectingplate.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/uconnectingplate.png',
+      '/images/catalog_extracted/page_29_1431x1104.jpeg'
+    ],
+    specPage: 29,
     featured: true
   },
   {
@@ -938,6 +1014,11 @@ export const PRODUCTS: Product[] = [
     description: 'Inverted V-configuration connector joining a main IPS tube to two angled IPS tubes for seismic and thermal flexibility.',
     application: 'Substation tubular bus crossovers and flexible junctions.',
     image: '/images/products/400kv-clamps-connectors/v_type_ips_to_2 ips_tube_clamp.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/v_type_ips_to_2 ips_tube_clamp.png',
+      '/images/catalog_extracted/page_17_1428x1009.jpeg'
+    ],
+    specPage: 17,
     featured: false
   },
   {
@@ -964,6 +1045,11 @@ export const PRODUCTS: Product[] = [
     description: '10-degree angled rigid clamp connector connecting two adjoining IPS aluminium bus tubes at slight angles.',
     application: 'Bus alignment correction and angled tubular bus transitions in 400kV bays.',
     image: '/images/products/400kv-clamps-connectors/10_deg_ips_to_ips.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/10_deg_ips_to_ips.png',
+      '/images/catalog_extracted/page_16_1431x1104.jpeg'
+    ],
+    specPage: 16,
     featured: false
   },
   {
@@ -977,6 +1063,11 @@ export const PRODUCTS: Product[] = [
     description: 'Heavy-duty support clamp mounted on bus post insulators (BPI) to support 4" IPS aluminium tubular busbars.',
     application: '400kV bus post insulator mounting and tubular bus support.',
     image: '/images/products/400kv-clamps-connectors/bpi_ips_support.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/bpi_ips_support.png',
+      '/images/catalog_extracted/page_15_1431x1105.jpeg'
+    ],
+    specPage: 15,
     featured: true
   },
   {
@@ -990,6 +1081,11 @@ export const PRODUCTS: Product[] = [
     description: 'Cast brass angle clamp with bolted pad for mounting directly to transformer primary and secondary bushing studs.',
     application: 'Power transformer bushing stud connections.',
     image: '/images/products/400kv-clamps-connectors/bushing_clamp_brass.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/bushing_clamp_brass.png',
+      '/images/catalog_extracted/page_33_1428x1009.jpeg'
+    ],
+    specPage: 33,
     featured: true
   },
   {
@@ -1001,7 +1097,7 @@ export const PRODUCTS: Product[] = [
     material: 'Aluminium Alloy',
     conductorRange: '4” IPS Tube End',
     description: 'Smooth electrostatic shield bell fitted at the open ends of 4" IPS aluminium tubes to eliminate corona discharge and RIV.',
-    application: 'Open tube end shielding on 400kV and 765kV tubular busbars.',
+    application: 'Open tube end shielding on 400 kV tubular busbars.',
     image: '/images/products/400kv-clamps-connectors/corona_bell.png',
     featured: false
   },
@@ -1029,6 +1125,11 @@ export const PRODUCTS: Product[] = [
     description: 'Dual-barrel connector linking CT primary twin studs to overhead twin bundled conductors.',
     application: '400kV CT terminal to overhead line conductor bay transition.',
     image: '/images/products/400kv-clamps-connectors/ct_twin_stud_to_conductor.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/ct_twin_stud_to_conductor.png',
+      '/images/catalog_extracted/page_28_1431x1104.jpeg'
+    ],
+    specPage: 28,
     featured: true
   },
   {
@@ -1055,6 +1156,11 @@ export const PRODUCTS: Product[] = [
     description: 'Rigid clamping connector for terminating 4" IPS aluminium pipe directly to equipment terminal pads.',
     application: 'Tubular busbar termination to switchgear equipment.',
     image: '/images/products/400kv-clamps-connectors/rigid_connector_ips to.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/rigid_connector_ips to.png',
+      '/images/catalog_extracted/page_21_1431x1105.jpeg'
+    ],
+    specPage: 21,
     featured: false
   },
   {
@@ -1068,6 +1174,11 @@ export const PRODUCTS: Product[] = [
     description: 'In-line sleeve clamp connector for rigid jointing of two tubular aluminium busbars.',
     application: 'Tubular busbar coupling and straight jointing.',
     image: '/images/products/400kv-clamps-connectors/rigid_connector_ips_tube.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/rigid_connector_ips_tube.png',
+      '/images/catalog_extracted/page_23_1431x1104.jpeg'
+    ],
+    specPage: 23,
     featured: false
   },
   {
@@ -1081,6 +1192,11 @@ export const PRODUCTS: Product[] = [
     description: 'Rigid heavy-duty transition connector for connecting substation equipment terminal pads to 4" IPS tube.',
     application: 'Equipment pad to tubular busbar connections.',
     image: '/images/products/400kv-clamps-connectors/rigid_type__to_ips.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/rigid_type__to_ips.png',
+      '/images/catalog_extracted/page_22_1431x1104.jpeg'
+    ],
+    specPage: 22,
     featured: false
   },
   {
@@ -1094,6 +1210,11 @@ export const PRODUCTS: Product[] = [
     description: 'Twin-stud rigid connector linking CT primary terminals to substation busbar.',
     application: 'Current transformer dual stud rigid terminal interface.',
     image: '/images/products/400kv-clamps-connectors/rigid_type_ct_twin_stud.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/rigid_type_ct_twin_stud.png',
+      '/images/catalog_extracted/page_25_1431x1104.jpeg'
+    ],
+    specPage: 25,
     featured: false
   },
   {
@@ -1120,6 +1241,11 @@ export const PRODUCTS: Product[] = [
     description: 'Direct stud-to-tube rigid clamp for coupling equipment cylindrical studs to 4" IPS aluminium pipe.',
     application: 'Substation equipment stud to tubular busbar interfacing.',
     image: '/images/products/400kv-clamps-connectors/rigid_type_stud_to_ips.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/rigid_type_stud_to_ips.png',
+      '/images/catalog_extracted/page_24_1431x1104.jpeg'
+    ],
+    specPage: 24,
     featured: false
   },
   {
@@ -1131,8 +1257,13 @@ export const PRODUCTS: Product[] = [
     material: 'Aluminium',
     conductorRange: 'MOOSE, MORCULLA (4-Bundle)',
     description: 'High-voltage 4-conductor spacer maintaining sub-conductor spacing and aerodynamic stability across 400kV spans.',
-    application: '400kV / 765kV quad-bundle transmission spans and substation bus runs.',
+    application: '400 kV quad-bundle transmission spans and substation bus runs.',
     image: '/images/products/400kv-clamps-connectors/spacerquadruplemorqulla.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/spacerquadruplemorqulla.png',
+      '/images/catalog_extracted/page_32_1431x1104.jpeg'
+    ],
+    specPage: 32,
     featured: true
   },
   {
@@ -1146,6 +1277,11 @@ export const PRODUCTS: Product[] = [
     description: 'Universal stud clamp providing dual bolted keepers to connect equipment studs directly to twin overhead conductors.',
     application: 'Equipment stud termination to twin bundled conductors.',
     image: '/images/products/400kv-clamps-connectors/stud to twin conductor.png',
+    gallery: [
+      '/images/products/400kv-clamps-connectors/stud to twin conductor.png',
+      '/images/catalog_extracted/page_26_1431x1104.jpeg'
+    ],
+    specPage: 26,
     featured: false
   },
   {
@@ -1172,75 +1308,19 @@ export const COMPANY_DETAILS = {
   yearsOfExperience: 23,
   phone: '+91 9011022536',
   displayPhone: '+91 9011022536',
-  contactPerson: 'ADESH ANKUSH KOREGAVE',
-  email: 'Varadengineering2008@gmail.com',
+  contactPerson: 'Adesh Ankush Koregave',
+  email: 'varadengineering2008@gmail.com',
   address: {
     plot: 'Plot No. 78, Gat No. 447',
-    landmark: 'Nr Vinzai Comp, Wadmukhwadi',
+    landmark: 'Near Vinzai Company, Wadmukhwadi',
     locality: 'Charholi',
     city: 'Pune',
-    pincode: '412 105',
+    pincode: '412105',
     state: 'Maharashtra',
     country: 'India',
-    full: 'Plot No. 78, Gat No. 447, Nr Vinzai Comp, Wadmukhwadi, Charholi, Pune – 412 105, Maharashtra, India.'
+    full: 'Plot No. 78, Gat No. 447, Near Vinzai Company, Wadmukhwadi, Charholi, Pune - 412105, Maharashtra, India'
   },
-  testingApproval: 'Tested & Approved by C.P.R.I. Bangalore',
+  testingApproval: 'Applicable product test reports from NABL accredited labs are available upon request.',
   materialsSupported: ['Aluminium', 'Copper', 'Brass', 'MS (HDGI)'],
   voltageClass: 'H.T. / L.T. / EHV Lines & Substations'
 };
-
-export const CATALOG_IMAGES: Record<number, string> = {
-  1: '/images/catalog_extracted/page_01_1428x1009.jpeg',
-  2: '/images/catalog_extracted/page_02_1428x1009.jpeg',
-  3: '/images/catalog_extracted/page_03_1428x1009.jpeg',
-  4: '/images/catalog_extracted/page_04_1428x1009.jpeg',
-  5: '/images/catalog_extracted/page_05_1428x1009.jpeg',
-  6: '/images/catalog_extracted/page_06_1428x1009.jpeg',
-  7: '/images/catalog_extracted/page_07_1428x1009.jpeg',
-  8: '/images/catalog_extracted/page_08_1428x1009.jpeg',
-  9: '/images/catalog_extracted/page_09_1428x1009.jpeg',
-  10: '/images/catalog_extracted/page_10_1428x1009.jpeg',
-  11: '/images/catalog_extracted/page_11_1428x1009.jpeg',
-  12: '/images/catalog_extracted/page_12_1307x923.jpeg',
-  13: '/images/catalog_extracted/page_13_1428x1009.jpeg',
-  14: '/images/catalog_extracted/page_14_1431x1105.jpeg',
-  15: '/images/catalog_extracted/page_15_1431x1105.jpeg',
-  16: '/images/catalog_extracted/page_16_1431x1104.jpeg',
-  17: '/images/catalog_extracted/page_17_1428x1009.jpeg',
-  18: '/images/catalog_extracted/page_18_1431x1104.jpeg',
-  19: '/images/catalog_extracted/page_19_1431x1104.jpeg',
-  20: '/images/catalog_extracted/page_20_1431x1104.jpeg',
-  21: '/images/catalog_extracted/page_21_1431x1105.jpeg',
-  22: '/images/catalog_extracted/page_22_1431x1104.jpeg',
-  23: '/images/catalog_extracted/page_23_1431x1104.jpeg',
-  24: '/images/catalog_extracted/page_24_1431x1104.jpeg',
-  25: '/images/catalog_extracted/page_25_1431x1104.jpeg',
-  26: '/images/catalog_extracted/page_26_1431x1104.jpeg',
-  27: '/images/catalog_extracted/page_27_1431x1104.jpeg',
-  28: '/images/catalog_extracted/page_28_1431x1104.jpeg',
-  29: '/images/catalog_extracted/page_29_1431x1104.jpeg',
-  30: '/images/catalog_extracted/page_30_970x1256.jpeg',
-  31: '/images/catalog_extracted/page_31_1431x1104.jpeg',
-  32: '/images/catalog_extracted/page_32_1431x1104.jpeg',
-  33: '/images/catalog_extracted/page_33_1428x1009.jpeg',
-  34: '/images/catalog_extracted/page_34_1428x1009.jpeg',
-  35: '/images/catalog_extracted/page_35_1467x1037.jpeg',
-  36: '/images/catalog_extracted/page_36_1542x1089.jpeg',
-  37: '/images/catalog_extracted/page_37_1458x1031.jpeg',
-  38: '/images/catalog_extracted/page_38_1516x1071.jpeg',
-  39: '/images/catalog_extracted/page_39_1458x1031.jpeg',
-  40: '/images/catalog_extracted/page_40_1565x1106.jpeg',
-};
-
-export function getProductCategory(specPageOrProduct?: number | Product): string {
-  if (!specPageOrProduct) return 'substation-clamps-connectors';
-  if (typeof specPageOrProduct === 'object') {
-    return specPageOrProduct.categoryId || 'substation-clamps-connectors';
-  }
-  const specPage = specPageOrProduct;
-  if (specPage >= 1 && specPage <= 14) return 'substation-clamps-connectors';
-  if (specPage >= 35 && specPage <= 38) return 'substation-hardware';
-  if (specPage >= 39 && specPage <= 40) return 'earthwire-hardware';
-  if (specPage >= 15 && specPage <= 34) return 'clamps-connectors-400kv-above';
-  return 'substation-clamps-connectors';
-}

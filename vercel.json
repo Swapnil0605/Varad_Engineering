@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/gallery",
+      "destination": "/products",
+      "permanent": true
+    }
+  ]
+}

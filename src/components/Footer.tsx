@@ -23,7 +23,6 @@ export default function Footer() {
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Products', href: '/products' },
-    { label: 'Gallery', href: '/gallery' },
     { label: 'Contact Us', href: '/contact' }
   ];
 
@@ -75,9 +74,11 @@ export default function Footer() {
             </p>
 
             {/* Credibility Badge */}
-            <div className="pt-1 flex items-center gap-2 text-xs text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-[#E31E24] flex-shrink-0" />
-              <span>Tested &amp; Approved by <strong>NAPI and C.P.R.I. Bangalore</strong></span>
+            <div className="pt-1 flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-[#E31E24] flex-shrink-0 mt-0.5" />
+              <span>
+                <strong>MSETCL Approved Vendor</strong> &bull; Applicable product test reports from NABL accredited labs are available upon request.
+              </span>
             </div>
 
             {/* Social Media Row: WhatsApp Only */}
@@ -186,9 +187,9 @@ export default function Footer() {
                 <address className="not-italic leading-relaxed text-slate-300 text-xs sm:text-[13px]">
                   <span className="text-white font-medium block">M/s. Varad Engineering</span>
                   Plot No. 78, Gat No. 447, <br />
-                  Nr Vinzai Comp, Wadmukhwadi, <br />
-                  Charholi, Pune – 412 105. <br />
-                  Maharashtra, India.
+                  Near Vinzai Company, Wadmukhwadi, <br />
+                  Charholi, Pune - 412105, <br />
+                  Maharashtra, India
                 </address>
               </li>
             </ul>

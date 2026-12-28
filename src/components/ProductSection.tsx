@@ -320,7 +320,7 @@ export default function ProductSection({ selectedCategory = 'all', onOpenEnquiry
 
               <div className="flex items-center gap-2 text-emerald-400 font-medium pt-1">
                 <ShieldCheck className="w-4 h-4 text-[#E31E24]" />
-                <span>Tested & Approved by C.P.R.I. Bangalore (Short-Circuit & Temperature Rise Standards)</span>
+                <span>Applicable product test reports are available upon request.</span>
               </div>
             </div>
 

@@ -210,7 +210,7 @@ export default function AboutSection() {
         </div>
 
         {/* =========================================================================
-            BOTTOM ROW: 3 Authentic Credibility Stats (2003, 23+ Years, NAPI & CPRI)
+            BOTTOM ROW: 3 Authentic Credibility Stats (2003, 23+ Years, NABL Reports)
            ========================================================================= */}
         <div
           ref={statsRef}
@@ -246,17 +246,17 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Stat 3: NABI & CPRI Test Lab Tested & Approved */}
+          {/* Stat 3: Applicable NABL Accredited Lab Test Reports */}
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-lg bg-red-50 text-[#E31E24] flex items-center justify-center flex-shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <span className="block text-xl sm:text-2xl font-black text-[#0f172a] font-sans leading-none tracking-tight">
-                NABI &amp; CPRI Test Lab
+                NABL Test Reports
               </span>
               <span className="block text-[11px] font-bold text-neutral-500 uppercase tracking-wider mt-1">
-                TESTED &amp; APPROVED
+                APPLICABLE PRODUCTS &bull; ON REQUEST
               </span>
             </div>
           </div>

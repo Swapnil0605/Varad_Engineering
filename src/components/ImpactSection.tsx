@@ -78,7 +78,7 @@ const impactCards: ImpactCard[] = [
     number: '04',
     metric: 'Custom',
     titleLines: ['ENGINEERING', 'SOLUTIONS'],
-    description: 'Tested & approved by C.P.R.I. for mission-critical applications.',
+    description: 'Applicable product test reports from NABL accredited labs are available upon request.',
     imageSrc: '/images/impact/impact-04-custom.jpg',
     imageAlt: 'Custom high-voltage substation switchgear and engineering hardware',
     theme: 'dark',

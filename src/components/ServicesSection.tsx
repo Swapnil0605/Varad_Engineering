@@ -48,10 +48,10 @@ export default function ServicesSection({ onSelectCategory }: ServicesSectionPro
     },
     {
       id: 'clamps-connectors-400kv-above',
-      title: 'Clamps & Connectors for 400 kV and Above',
-      description: 'Heavy-duty quad and twin T-connectors, rigid tube clamps, corona bells, bushing clamps, and BPI supports for 400kV+ EHV switchyards.',
+      title: '400 kV Clamps & Connectors',
+      description: 'Heavy-duty quad and twin T-connectors, rigid tube clamps, corona bells, bushing clamps, and BPI supports for 400 kV EHV switchyards.',
       featuredImage: '/images/products/400kv-clamps-connectors/t connector single to quad conductor horizontal.png',
-      alt: 'Varad Engineering 400kV and Above Clamps and Connectors'
+      alt: 'Varad Engineering 400 kV Clamps and Connectors'
     }
   ];
 

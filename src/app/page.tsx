@@ -8,6 +8,7 @@ import ServicesSection from '@/components/ServicesSection';
 import ExpertiseSection from '@/components/ExpertiseSection';
 import WhyChooseSection from '@/components/WhyChooseSection';
 import ImpactSection from '@/components/ImpactSection';
+import CustomersUtilitiesSection from '@/components/CustomersUtilitiesSection';
 import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import EnquiryModal from '@/components/EnquiryModal';
@@ -34,7 +35,7 @@ export default function Home() {
       <Header onOpenEnquiry={() => handleOpenEnquiry()} />
 
       {/* 2. Hero Section with Carousel */}
-      <Hero />
+      <Hero onOpenEnquiry={() => handleOpenEnquiry()} />
 
       {/* 3. About Varad Engineering Section */}
       <AboutSection />
@@ -51,7 +52,10 @@ export default function Home() {
       {/* 7. Why Choose Varad Engineering */}
       <WhyChooseSection />
 
-      {/* 8. Pre-Footer Engineering Requirement CTA Banner */}
+      {/* 8. Customers & Utilities Associated with Our Industry Work */}
+      <CustomersUtilitiesSection />
+
+      {/* 9. Pre-Footer Engineering Requirement CTA Banner */}
       <CTASection onOpenEnquiry={() => handleOpenEnquiry()} />
 
       {/* 9. Official Industrial Footer */}

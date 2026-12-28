@@ -36,12 +36,11 @@ export default function Header({ onOpenEnquiry, variant = 'white', activePage }:
     };
   }, [mobileMenuOpen]);
 
-  // Exactly the 5 requested navbar links
+  // Clean unified site navigation (Gallery merged into Products)
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about' },
     { label: 'Products', href: '/products' },
-    { label: 'Gallery', href: '/gallery' },
     { label: 'Contact Us', href: '/contact' }
   ];
 
