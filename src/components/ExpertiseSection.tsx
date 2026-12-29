@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import VaradLogo from './VaradLogo';
 
 interface ExpertiseSectionProps {
@@ -11,42 +12,42 @@ interface ExpertiseSectionProps {
 export default function ExpertiseSection({ onExploreCategory }: ExpertiseSectionProps) {
   const categories = [
     {
-      id: 'connectors',
+      id: 'substation-clamps-connectors',
       title: 'Electrical Connectors',
       shortTitle: 'Electrical Connectors',
       image: '/images/catalog_extracted/page_01_1428x1009.jpeg',
       alt: 'Varad Engineering Electrical Connectors'
     },
     {
-      id: 'suspension-tension',
+      id: 'transmission-line-hardware',
       title: 'Suspension & Tension Hardware',
       shortTitle: 'Suspension & Tension Hardware',
       image: '/images/catalog_extracted/page_35_1467x1037.jpeg',
       alt: 'Varad Engineering Suspension & Tension Hardware'
     },
     {
-      id: 'clamps',
+      id: 'substation-hardware',
       title: 'Clamps & Support Systems',
       shortTitle: 'Clamps & Support Systems',
       image: '/images/catalog_extracted/page_15_1431x1105.jpeg',
       alt: 'Varad Engineering Clamps & Support Systems'
     },
     {
-      id: 'earthing',
+      id: 'earthwire-hardware',
       title: 'Earthing Components',
       shortTitle: 'Earthing Components',
       image: '/images/catalog_extracted/page_39_1458x1031.jpeg',
       alt: 'Varad Engineering Earthing Components'
     },
     {
-      id: 'terminals',
+      id: 'bimetallic-sheets-sleeves',
       title: 'Terminal Connections & Equipment Hardware',
       shortTitle: 'Terminal Connections & Equipment Hardware',
       image: '/images/catalog_extracted/page_18_1431x1104.jpeg',
       alt: 'Varad Engineering Terminal Connections & Equipment Hardware'
     },
     {
-      id: 'custom',
+      id: 'clamps-connectors-400kv-above',
       title: 'Custom Engineering Solutions',
       shortTitle: 'Custom Engineering Solutions',
       image: '/images/catalog_extracted/page_29_1431x1104.jpeg',
@@ -57,10 +58,6 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
   const handleCategoryClick = (categoryId: string) => {
     if (onExploreCategory) {
       onExploreCategory(categoryId);
-    }
-    const el = document.getElementById('products');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -163,11 +160,11 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
           </div>
 
           {/* =========================================================================
-              2. RIGHT SIDE: CIRCULAR EXPERTISE ECOSYSTEM (Desktop & Tablet)
+              2. RIGHT SIDE: CIRCULAR EXPERTISE ECOSYSTEM (Large Desktop xl+)
              ========================================================================= */}
-          <div className="lg:col-span-7 flex items-center justify-center">
-            {/* Desktop / Tablet Radial Diagram */}
-            <div className="hidden md:block relative w-[620px] h-[500px] lg:w-[680px] lg:h-[540px]">
+          <div className="lg:col-span-7 flex items-center justify-center min-w-0">
+            {/* Desktop Radial Diagram (xl+ ensures 680px diagram never clips on 768px-1024px tablets) */}
+            <div className="hidden xl:block relative w-[680px] h-[540px]">
               {/* Background Connecting Circle SVG */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none"
@@ -235,8 +232,9 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                   6 Radial Expertise Categories (Desktop / Tablet)
                  --------------------------------------------------------------------- */}
               {/* 1. Top-Left: Electrical Connectors */}
-              <div
-                onClick={() => handleCategoryClick('connectors')}
+              <Link
+                href={`/products?category=${categories[0].id}`}
+                onClick={() => handleCategoryClick(categories[0].id)}
                 className="absolute top-6 left-10 lg:left-12 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="text-right">
@@ -257,11 +255,12 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
+              </Link>
 
               {/* 2. Top-Right: Suspension & Tension Hardware */}
-              <div
-                onClick={() => handleCategoryClick('suspension-tension')}
+              <Link
+                href={`/products?category=${categories[1].id}`}
+                onClick={() => handleCategoryClick(categories[1].id)}
                 className="absolute top-6 right-6 lg:right-8 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="w-20 h-20 lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden bg-white border border-neutral-200/90 group-hover:border-[#E31E24] shadow-sm group-hover:shadow-md transition-all duration-300 flex items-center justify-center transform group-hover:scale-105">
@@ -279,19 +278,20 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                 </div>
                 <div className="text-left">
                   <div className="text-xs lg:text-sm font-bold text-[#0f172a] group-hover:text-[#E31E24] transition-colors leading-tight">
-                    Suspension & <br /> Tension Hardware
+                    Suspension &amp; <br /> Tension Hardware
                   </div>
                 </div>
-              </div>
+              </Link>
 
               {/* 3. Middle-Left: Clamps & Support Systems */}
-              <div
-                onClick={() => handleCategoryClick('clamps')}
+              <Link
+                href={`/products?category=${categories[2].id}`}
+                onClick={() => handleCategoryClick(categories[2].id)}
                 className="absolute top-1/2 -translate-y-1/2 left-0 lg:left-0 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="text-right">
                   <div className="text-xs lg:text-sm font-bold text-[#0f172a] group-hover:text-[#E31E24] transition-colors leading-tight">
-                    Clamps & <br /> Support Systems
+                    Clamps &amp; <br /> Support Systems
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -307,11 +307,12 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
+              </Link>
 
               {/* 4. Middle-Right: Earthing Components */}
-              <div
-                onClick={() => handleCategoryClick('earthing')}
+              <Link
+                href={`/products?category=${categories[3].id}`}
+                onClick={() => handleCategoryClick(categories[3].id)}
                 className="absolute top-1/2 -translate-y-1/2 right-10 lg:right-12 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="w-20 h-20 lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden bg-white border border-neutral-200/90 group-hover:border-[#E31E24] shadow-sm group-hover:shadow-md transition-all duration-300 flex items-center justify-center transform group-hover:scale-105">
@@ -332,16 +333,17 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     Earthing <br /> Components
                   </div>
                 </div>
-              </div>
+              </Link>
 
               {/* 5. Bottom-Left: Terminal Connections & Equipment Hardware */}
-              <div
-                onClick={() => handleCategoryClick('terminals')}
+              <Link
+                href={`/products?category=${categories[4].id}`}
+                onClick={() => handleCategoryClick(categories[4].id)}
                 className="absolute bottom-6 left-4 lg:left-6 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="text-right">
                   <div className="text-xs lg:text-sm font-bold text-[#0f172a] group-hover:text-[#E31E24] transition-colors leading-tight">
-                    Terminal Connections <br /> & Equipment Hardware
+                    Terminal Connections <br /> &amp; Equipment Hardware
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -357,11 +359,12 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
+              </Link>
 
               {/* 6. Bottom-Right: Custom Engineering Solutions */}
-              <div
-                onClick={() => handleCategoryClick('custom')}
+              <Link
+                href={`/products?category=${categories[5].id}`}
+                onClick={() => handleCategoryClick(categories[5].id)}
                 className="absolute bottom-6 right-6 lg:right-8 z-30 flex items-center gap-3 cursor-pointer group"
               >
                 <div className="w-20 h-20 lg:w-[90px] lg:h-[90px] rounded-full overflow-hidden bg-white border border-neutral-200/90 group-hover:border-[#E31E24] shadow-sm group-hover:shadow-md transition-all duration-300 flex items-center justify-center transform group-hover:scale-105">
@@ -382,14 +385,14 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     Custom <br /> Engineering Solutions
                   </div>
                 </div>
-              </div>
+              </Link>
             </div>
 
             {/* =====================================================================
-                MOBILE COMPACT GRID (< md)
+                MOBILE & TABLET RESPONSIVE GRID (< xl: 320px-1024px)
                ===================================================================== */}
-            <div className="md:hidden w-full space-y-6">
-              {/* Central Mobile Emblem */}
+            <div className="xl:hidden w-full space-y-6">
+              {/* Central Mobile/Tablet Emblem */}
               <div className="mx-auto w-32 h-32 rounded-full bg-white shadow-md border-2 border-red-100 flex flex-col items-center justify-center p-3 text-center">
                 <div className="w-8 h-8 flex items-center justify-center mb-1">
                   <VaradLogo size="sm" priority />
@@ -402,11 +405,12 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                 </span>
               </div>
 
-              {/* 6 Categories in Clean 2-Column Touch Grid */}
-              <div className="grid grid-cols-2 gap-3">
+              {/* 6 Categories in Clean 2-Col Mobile / 3-Col Tablet Touch Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {categories.map((cat) => (
-                  <div
+                  <Link
                     key={cat.id}
+                    href={`/products?category=${cat.id}`}
                     onClick={() => handleCategoryClick(cat.id)}
                     className="bg-white border border-neutral-200/90 rounded-xl p-3 flex flex-col items-center text-center shadow-xs active:border-[#E31E24] active:scale-98 transition-all cursor-pointer group"
                   >
@@ -422,7 +426,7 @@ export default function ExpertiseSection({ onExploreCategory }: ExpertiseSection
                     <span className="text-xs font-bold text-[#0f172a] group-hover:text-[#E31E24] transition-colors leading-tight">
                       {cat.shortTitle}
                     </span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

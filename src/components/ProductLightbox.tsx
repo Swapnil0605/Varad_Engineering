@@ -14,7 +14,9 @@ import {
   ChevronRight,
   ArrowRight,
   ImageOff,
-  Loader2
+  Loader2,
+  Share2,
+  Check
 } from 'lucide-react';
 
 interface ProductLightboxProps {
@@ -59,6 +61,7 @@ export default function ProductLightbox({
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   // Sync image index & reset zoom/pan cleanly when product changes
   const [trackedProductId, setTrackedProductId] = useState(product?.id || null);
@@ -296,13 +299,13 @@ export default function ProductLightbox({
         className={`relative bg-white flex flex-col w-full shadow-2xl overflow-hidden ${
           isFullscreen
             ? 'h-full max-w-none rounded-none'
-            : 'max-w-6xl max-h-[94vh] rounded-2xl border border-slate-200'
+            : 'max-w-6xl max-h-[92dvh] sm:max-h-[94dvh] rounded-2xl border border-slate-200'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 bg-[#0B192C] text-white border-b border-slate-800 flex-shrink-0">
-          <div className="min-w-0 flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-2.5 sm:py-3 bg-[#0B192C] text-white border-b border-slate-800 flex-shrink-0">
+          <div className="min-w-0 flex items-center gap-2 sm:gap-3 flex-1">
             {totalProducts > 0 && currentIndex >= 0 && (
               <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200 flex-shrink-0">
                 {currentIndex + 1} / {totalProducts}
@@ -314,7 +317,7 @@ export default function ProductLightbox({
               </span>
               <h2
                 id="lightbox-product-name"
-                className="text-sm sm:text-base font-bold text-white truncate"
+                className="text-xs sm:text-base font-bold text-white truncate"
               >
                 {product.name}
               </h2>
@@ -322,19 +325,19 @@ export default function ProductLightbox({
           </div>
 
           {/* Interactive Zoom, Fullscreen & Close Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <button
               type="button"
               onClick={() => applyZoom(scale - 0.5)}
               disabled={scale <= MIN_SCALE}
-              className="w-10 h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Zoom out"
               title="Zoom out (-)"
             >
               <ZoomOut className="w-4 h-4" />
             </button>
 
-            <span className="text-xs font-mono font-semibold text-slate-200 w-12 text-center select-none">
+            <span className="text-[11px] sm:text-xs font-mono font-semibold text-slate-200 w-10 sm:w-12 text-center select-none">
               {Math.round(scale * 100)}%
             </span>
 
@@ -342,7 +345,7 @@ export default function ProductLightbox({
               type="button"
               onClick={() => applyZoom(scale + 0.5)}
               disabled={scale >= MAX_SCALE}
-              className="w-10 h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Zoom in"
               title="Zoom in (+)"
             >
@@ -353,7 +356,7 @@ export default function ProductLightbox({
               <button
                 type="button"
                 onClick={resetView}
-                className="w-10 h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Reset zoom"
                 title="Reset zoom (0)"
               >
@@ -363,8 +366,28 @@ export default function ProductLightbox({
 
             <button
               type="button"
+              onClick={async () => {
+                if (!product || typeof window === 'undefined') return;
+                const url = `${window.location.origin}/products?product=${encodeURIComponent(product.id)}`;
+                try {
+                  await navigator.clipboard.writeText(url);
+                  setCopiedLink(true);
+                  setTimeout(() => setCopiedLink(false), 2000);
+                } catch {
+                  // Ignore clipboard restrictions
+                }
+              }}
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Copy shareable product link"
+              title={copiedLink ? 'Link copied' : 'Copy shareable link'}
+            >
+              {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleFullscreen}
-              className="w-10 h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label={isFullscreen ? 'Exit full screen' : 'Enter full screen'}
               title={isFullscreen ? 'Exit full screen' : 'Full screen'}
             >
@@ -374,7 +397,7 @@ export default function ProductLightbox({
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-lg bg-[#E31E24] hover:bg-[#C9181E] text-white flex items-center justify-center transition-colors cursor-pointer ml-1"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#E31E24] hover:bg-[#C9181E] text-white flex items-center justify-center transition-colors cursor-pointer ml-0.5 sm:ml-1"
               aria-label="Close product viewer"
               title="Close (Esc)"
             >
@@ -402,7 +425,7 @@ export default function ProductLightbox({
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
               style={{ touchAction: 'none' }}
-              className={`relative flex-1 min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] cad-studio-stage flex items-center justify-center overflow-hidden select-none ${
+              className={`relative flex-1 h-[36dvh] min-h-[210px] max-h-[340px] sm:h-[44dvh] sm:max-h-[420px] lg:h-auto lg:min-h-[440px] lg:max-h-none cad-studio-stage flex items-center justify-center overflow-hidden select-none ${
                 scale > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
               }`}
             >
@@ -454,11 +477,11 @@ export default function ProductLightbox({
                       e.stopPropagation();
                       onPrevProduct();
                     }}
-                    className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 hover:bg-[#E31E24] text-slate-800 hover:text-white shadow-lg border border-slate-200 flex items-center justify-center transition-colors cursor-pointer z-20"
+                    className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#E31E24] text-slate-800 hover:text-white shadow-lg border border-slate-200 flex items-center justify-center transition-colors cursor-pointer z-20"
                     aria-label="Previous product"
                     title="Previous product (Left Arrow)"
                   >
-                    <ChevronLeft className="w-5 h-5" />
+                    <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
 
                   <button
@@ -467,18 +490,18 @@ export default function ProductLightbox({
                       e.stopPropagation();
                       onNextProduct();
                     }}
-                    className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/95 hover:bg-[#E31E24] text-slate-800 hover:text-white shadow-lg border border-slate-200 flex items-center justify-center transition-colors cursor-pointer z-20"
+                    className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#E31E24] text-slate-800 hover:text-white shadow-lg border border-slate-200 flex items-center justify-center transition-colors cursor-pointer z-20"
                     aria-label="Next product"
                     title="Next product (Right Arrow)"
                   >
-                    <ChevronRight className="w-5 h-5" />
+                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </button>
                 </>
               )}
 
               {/* Touch/Zoom Hint */}
-              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/70 text-white text-[11px] font-medium pointer-events-none hidden sm:block">
-                {scale > 1 ? 'Drag to pan · Double-click to reset' : 'Scroll, pinch, or click + to zoom'}
+              <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/70 text-white text-[10px] sm:text-[11px] font-medium pointer-events-none whitespace-nowrap">
+                {scale > 1 ? 'Drag to pan · Tap reset to exit zoom' : 'Pinch, scroll, or tap + to zoom'}
               </div>
             </div>
 

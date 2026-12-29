@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   ACCEPTED_EXTENSIONS,
   ACCEPTED_MIME_HINT,
@@ -57,7 +57,13 @@ export default function UnifiedEnquiryForm({
   }));
   const [files, setFiles] = useState<File[]>([]);
   const [honeypot, setHoneypot] = useState('');
+  const [formRenderedAt, setFormRenderedAt] = useState<number | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setFormRenderedAt(Date.now()));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const [fileError, setFileError] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverErrorMessage, setServerErrorMessage] = useState('');
@@ -85,8 +91,8 @@ export default function UnifiedEnquiryForm({
     : 'text-xs font-bold uppercase tracking-wider text-red-700 mb-3.5 pb-2 border-b border-neutral-200';
 
   const inputBaseClass = isModal
-    ? 'w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/12 rounded-xl text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500 transition-colors'
-    : 'w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600 transition-colors';
+    ? 'w-full px-3.5 py-2.5 bg-white/[0.04] border border-white/12 rounded-xl text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500 transition-colors scroll-my-20'
+    : 'w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-red-600/20 focus:border-red-600 transition-colors scroll-my-20';
 
   const errorInputClass = isModal
     ? 'border-red-500/80 focus:border-red-400'
@@ -224,6 +230,9 @@ export default function UnifiedEnquiryForm({
       formData.append('quantity', trimmedValues.quantity);
       formData.append('additionalMessage', trimmedValues.additionalMessage);
       formData.append('website', honeypot);
+      if (formRenderedAt !== null) {
+        formData.append('formRenderedAt', String(formRenderedAt));
+      }
 
       for (const file of files) {
         formData.append('attachments', file, file.name);
@@ -606,7 +615,7 @@ export default function UnifiedEnquiryForm({
                 </div>
                 <label
                   htmlFor={`${formId}-attachments`}
-                  className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer shrink-0 transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-lg text-xs font-semibold cursor-pointer shrink-0 transition-colors ${
                     isModal
                       ? 'bg-white/10 hover:bg-white/15 text-white border border-white/15'
                       : 'bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 shadow-xs'
@@ -654,7 +663,7 @@ export default function UnifiedEnquiryForm({
                           type="button"
                           onClick={() => handleRemoveFile(index)}
                           aria-label={`Remove ${file.name}`}
-                          className={`p-1 rounded transition-colors cursor-pointer ${
+                          className={`min-w-[36px] min-h-[36px] flex items-center justify-center rounded transition-colors cursor-pointer shrink-0 ${
                             isModal
                               ? 'text-neutral-400 hover:text-red-400 hover:bg-white/10'
                               : 'text-neutral-400 hover:text-red-600 hover:bg-red-50'
@@ -714,6 +723,10 @@ export default function UnifiedEnquiryForm({
           <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
           <span>Our team will respond to your enquiry.</span>
         </div>
+
+        <p className={`text-center leading-relaxed ${isModal ? 'text-[11px] text-neutral-400' : 'text-[11px] sm:text-xs text-slate-500'}`}>
+          <strong>Privacy Notice:</strong> Your contact details and uploaded BOQ, drawing, or technical specification files are used solely to review and respond to your enquiry and are never published or shared with third parties.
+        </p>
       </div>
     </form>
   );

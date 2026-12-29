@@ -23,7 +23,9 @@ import {
   Search,
   X,
   ZoomIn,
-  Images
+  Images,
+  Share2,
+  Check
 } from 'lucide-react';
 
 function ProductCard({
@@ -36,7 +38,20 @@ function ProductCard({
   onRequestQuotation: (productName: string) => void;
 }) {
   const [imgError, setImgError] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const viewCount = product.gallery && product.gallery.length > 1 ? product.gallery.length : 0;
+
+  const handleCopyProductLink = async () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}/products?product=${encodeURIComponent(product.id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard blocked in restricted contexts
+    }
+  };
 
   return (
     <article className="group bg-white rounded-xl border border-slate-200/90 hover:border-[#E31E24]/70 shadow-xs hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col h-full">
@@ -119,7 +134,7 @@ function ProductCard({
         </div>
 
         {/* Product-Specific Actions */}
-        <div className="pt-3 border-t border-slate-100 flex items-center gap-2 mt-auto">
+        <div className="pt-3 border-t border-slate-100 flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center gap-2 mt-auto">
           <button
             type="button"
             onClick={() => onRequestQuotation(product.name)}
@@ -129,15 +144,31 @@ function ProductCard({
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
 
-          <button
-            type="button"
-            onClick={() => onInspect(product)}
-            className="py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0B192C] text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 flex-shrink-0"
-            aria-label={`Inspect ${product.name} details`}
-          >
-            <ZoomIn className="w-3.5 h-3.5 text-[#E31E24]" />
-            <span>Inspect</span>
-          </button>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => onInspect(product)}
+              className="flex-1 min-[360px]:flex-initial py-2.5 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0B192C] text-xs font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1"
+              aria-label={`Inspect ${product.name} details`}
+            >
+              <ZoomIn className="w-3.5 h-3.5 text-[#E31E24]" />
+              <span>Inspect</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopyProductLink}
+              className="p-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-[#0B192C] transition-colors cursor-pointer flex items-center justify-center flex-shrink-0"
+              aria-label={`Copy shareable link for ${product.name}`}
+              title={copiedLink ? 'Link copied' : 'Copy shareable product link'}
+            >
+              {copiedLink ? (
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </article>
@@ -189,6 +220,36 @@ function ProductsExplorer() {
     setIsEnquiryOpen(true);
   }, []);
 
+  const syncShareableUrl = useCallback((catId: string, prodId?: string | null) => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    if (catId && catId !== 'all') params.set('category', catId);
+    if (prodId) params.set('product', prodId);
+    const qs = params.toString();
+    window.history.replaceState(null, '', qs ? `/products?${qs}` : '/products');
+  }, []);
+
+  const handleCategoryChange = useCallback(
+    (catId: string) => {
+      setSelectedCategoryId(catId);
+      syncShareableUrl(catId, lightboxProduct?.id ?? null);
+    },
+    [lightboxProduct, syncShareableUrl]
+  );
+
+  const handleOpenLightbox = useCallback(
+    (product: Product) => {
+      setLightboxProduct(product);
+      syncShareableUrl(selectedCategoryId, product.id);
+    },
+    [selectedCategoryId, syncShareableUrl]
+  );
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxProduct(null);
+    syncShareableUrl(selectedCategoryId, null);
+  }, [selectedCategoryId, syncShareableUrl]);
+
   // Category counts (based on all 75 verified entries)
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: PRODUCTS.length };
@@ -222,15 +283,15 @@ function ProductsExplorer() {
   const handlePrevLightbox = useCallback(() => {
     if (filteredProducts.length === 0) return;
     const prevIdx = lightboxIndex <= 0 ? filteredProducts.length - 1 : lightboxIndex - 1;
-    setLightboxProduct(filteredProducts[prevIdx]);
-  }, [filteredProducts, lightboxIndex]);
+    handleOpenLightbox(filteredProducts[prevIdx]);
+  }, [filteredProducts, lightboxIndex, handleOpenLightbox]);
 
   const handleNextLightbox = useCallback(() => {
     if (filteredProducts.length === 0) return;
     const nextIdx =
       lightboxIndex === -1 || lightboxIndex >= filteredProducts.length - 1 ? 0 : lightboxIndex + 1;
-    setLightboxProduct(filteredProducts[nextIdx]);
-  }, [filteredProducts, lightboxIndex]);
+    handleOpenLightbox(filteredProducts[nextIdx]);
+  }, [filteredProducts, lightboxIndex, handleOpenLightbox]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans selection:bg-[#E31E24] selection:text-white">
@@ -324,7 +385,7 @@ function ProductsExplorer() {
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedCategoryId('all');
+                      handleCategoryChange('all');
                       setSearchQuery('');
                     }}
                     className="text-xs font-bold text-[#E31E24] hover:underline cursor-pointer flex-shrink-0"
@@ -339,7 +400,7 @@ function ProductsExplorer() {
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
               <button
                 type="button"
-                onClick={() => setSelectedCategoryId('all')}
+                onClick={() => handleCategoryChange('all')}
                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold transition-all cursor-pointer border ${
                   selectedCategoryId === 'all'
                     ? 'bg-[#0B192C] text-white border-[#0B192C] shadow-xs'
@@ -364,8 +425,8 @@ function ProductsExplorer() {
                   <button
                     key={category.id}
                     type="button"
-                    onClick={() => setSelectedCategoryId(category.id)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold transition-all cursor-pointer border ${
+                    onClick={() => handleCategoryChange(category.id)}
+                    className={`max-w-full inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold text-left transition-all cursor-pointer border ${
                       isActive
                         ? 'bg-[#E31E24] text-white border-[#E31E24] shadow-xs'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:text-[#0B192C]'
@@ -392,7 +453,7 @@ function ProductsExplorer() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onInspect={(p) => setLightboxProduct(p)}
+                  onInspect={handleOpenLightbox}
                   onRequestQuotation={handleOpenEnquiry}
                 />
               ))}
@@ -422,7 +483,7 @@ function ProductsExplorer() {
                 {selectedCategoryId !== 'all' && (
                   <button
                     type="button"
-                    onClick={() => setSelectedCategoryId('all')}
+                    onClick={() => handleCategoryChange('all')}
                     className="px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0B192C] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Browse All {PRODUCTS.length} Products
@@ -472,13 +533,13 @@ function ProductsExplorer() {
       {/* High-Resolution Interactive Image Viewer / Lightbox */}
       <ProductLightbox
         product={lightboxProduct}
-        onClose={() => setLightboxProduct(null)}
+        onClose={handleCloseLightbox}
         onPrevProduct={handlePrevLightbox}
         onNextProduct={handleNextLightbox}
         currentIndex={lightboxIndex}
         totalProducts={filteredProducts.length}
         onRequestQuotation={(productName) => {
-          setLightboxProduct(null);
+          handleCloseLightbox();
           handleOpenEnquiry(productName);
         }}
       />

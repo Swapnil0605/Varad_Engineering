@@ -467,7 +467,7 @@ export default function AboutPage() {
                         </div>
 
                         {/* Right: Equipment / Process Specification */}
-                        <div className="sm:col-span-7 pl-10 sm:pl-0 sm:border-l sm:border-slate-100 sm:pl-4">
+                        <div className="sm:col-span-7 pl-10 sm:border-l sm:border-slate-100 sm:pl-4">
                           <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                             Equipment / Process
                           </span>

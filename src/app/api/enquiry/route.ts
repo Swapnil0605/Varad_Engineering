@@ -100,7 +100,7 @@ function validateFileContent(ext: string, buf: Buffer): { valid: boolean; mime: 
       };
     case '.docx': {
       const isZip = buf.length >= 4 && buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04;
-      const hasDocxEntry = buf.includes('word/') || buf.includes('[Content_Types].xml');
+      const hasDocxEntry = buf.includes('word/');
       return {
         valid: isZip && hasDocxEntry,
         mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -108,7 +108,7 @@ function validateFileContent(ext: string, buf: Buffer): { valid: boolean; mime: 
     }
     case '.xlsx': {
       const isZip = buf.length >= 4 && buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04;
-      const hasXlsxEntry = buf.includes('xl/') || buf.includes('[Content_Types].xml');
+      const hasXlsxEntry = buf.includes('xl/');
       return {
         valid: isZip && hasXlsxEntry,
         mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -168,10 +168,20 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData();
 
-    // Silent honeypot check
+    // Silent honeypot & ultra-fast bot timing check
     const honeypot = normalizeText(formData.get('website'), 200);
     if (honeypot) {
       return NextResponse.json({ ok: false, error: 'Invalid submission.' }, { status: 400 });
+    }
+    const renderedAtRaw = normalizeText(formData.get('formRenderedAt'), 32);
+    if (renderedAtRaw) {
+      const renderedAt = Number(renderedAtRaw);
+      if (Number.isFinite(renderedAt) && Date.now() - renderedAt < 500) {
+        return NextResponse.json(
+          { ok: false, error: 'Please wait a moment before submitting your enquiry.' },
+          { status: 400 }
+        );
+      }
     }
 
     const values = {

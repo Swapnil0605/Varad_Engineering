@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import VaradLogo from './VaradLogo';
-import { COMPANY_DETAILS } from '@/data/products';
+import { COMPANY_DETAILS, PRODUCT_CATEGORIES } from '@/data/products';
 import {
   MapPin,
   Phone,
@@ -26,13 +26,10 @@ export default function Footer() {
     { label: 'Contact Us', href: '/contact' }
   ];
 
-  const productLinks = [
-    { label: 'Palm Connectors', href: '/products' },
-    { label: 'CT & T-Connectors', href: '/products' },
-    { label: 'Terminal Connectors', href: '/products' },
-    { label: 'Clamps & Support Systems', href: '/products' },
-    { label: 'Spacers & Hardware', href: '/products' }
-  ];
+  const productLinks = PRODUCT_CATEGORIES.map((category) => ({
+    label: category.label,
+    href: `/products?category=${encodeURIComponent(category.id)}`
+  }));
 
   return (
     <footer id="contact" className="relative bg-[#060c18] text-white overflow-hidden border-t border-slate-800/90">
@@ -108,13 +105,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-400">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="inline-flex items-center gap-2 hover:text-[#E31E24] transition-colors py-0.5 group"
                   >
                     <span className="text-[#E31E24] font-bold text-xs group-hover:translate-x-0.5 transition-transform">&gt;</span>
                     <span className="truncate">{link.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -130,13 +127,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-slate-400">
               {productLinks.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     className="inline-flex items-center gap-2 hover:text-[#E31E24] transition-colors py-0.5 group"
                   >
                     <span className="text-[#E31E24] font-bold text-xs group-hover:translate-x-0.5 transition-transform flex-shrink-0">&gt;</span>
                     <span className="leading-snug">{item.label}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -171,11 +168,11 @@ export default function Footer() {
               </li>
 
               {/* Email */}
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#E31E24] flex-shrink-0" />
+              <li className="flex items-start gap-3 min-w-0">
+                <Mail className="w-4 h-4 text-[#E31E24] flex-shrink-0 mt-0.5" />
                 <a
                   href={`mailto:${COMPANY_DETAILS.email}`}
-                  className="hover:text-white transition-colors text-slate-200 break-words"
+                  className="hover:text-white transition-colors text-slate-200 min-w-0 break-all sm:break-words"
                 >
                   {COMPANY_DETAILS.email}
                 </a>

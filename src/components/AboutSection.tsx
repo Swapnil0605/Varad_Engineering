@@ -19,17 +19,19 @@ export default function AboutSection() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let rafId: number;
+
     if (prefersReducedMotion) {
-      setYear(2003);
-      setExperience(23);
       hasAnimatedRef.current = true;
-      return;
+      rafId = requestAnimationFrame(() => {
+        setYear(2003);
+        setExperience(23);
+      });
+      return () => cancelAnimationFrame(rafId);
     }
 
     const element = statsRef.current;
     if (!element) return;
-
-    let rafId: number;
 
     const startAnimation = () => {
       const duration = 1800; // ~1.8 seconds (smooth, professional 1.5–2s range)
@@ -160,7 +162,7 @@ export default function AboutSection() {
                       alt="Varad Engineering Precision Aluminium Palm Connector"
                       fill
                       sizes="(max-width: 1024px) 33vw, 20vw"
-                      className="object-contain object-center p-8 sm:p-10"
+                      className="object-contain object-center p-3 sm:p-6 md:p-8"
                       priority
                     />
                   </div>
@@ -199,7 +201,7 @@ export default function AboutSection() {
                       alt="Varad Engineering Precision Machined Electrical Connector Sleeves"
                       fill
                       sizes="(max-width: 1024px) 33vw, 20vw"
-                      className="object-contain object-center pt-12 pb-4 px-8 sm:pt-14 sm:pb-5 sm:px-10"
+                      className="object-contain object-center pt-5 pb-2 px-3 sm:pt-10 sm:pb-4 sm:px-8"
                       priority
                     />
                   </div>

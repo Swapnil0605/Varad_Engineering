@@ -17,7 +17,7 @@ const ORGANISATIONS: OrganisationItem[] = [
     alt: 'Tata logo',
     width: 466,
     height: 429,
-    sizeClass: 'h-[98px] sm:h-[114px] w-auto max-w-[165px]',
+    sizeClass: 'h-[82px] sm:h-[114px] w-auto max-w-[140px] sm:max-w-[165px]',
   },
   {
     name: 'Adani',
@@ -25,7 +25,7 @@ const ORGANISATIONS: OrganisationItem[] = [
     alt: 'Adani logo',
     width: 427,
     height: 160,
-    sizeClass: 'w-[195px] sm:w-[230px] h-auto max-h-[92px] sm:max-h-[104px]',
+    sizeClass: 'w-[155px] sm:w-[230px] h-auto max-h-[76px] sm:max-h-[104px]',
   },
   {
     name: 'MAHATRANSCO',
@@ -33,7 +33,7 @@ const ORGANISATIONS: OrganisationItem[] = [
     alt: 'MAHATRANSCO (Maharashtra State Electricity Transmission Co. Ltd.) logo',
     width: 671,
     height: 298,
-    sizeClass: 'w-[210px] sm:w-[245px] h-auto max-h-[100px] sm:max-h-[114px]',
+    sizeClass: 'w-[165px] sm:w-[245px] h-auto max-h-[82px] sm:max-h-[114px]',
   },
   {
     name: 'MAHAVITARAN',
@@ -41,7 +41,7 @@ const ORGANISATIONS: OrganisationItem[] = [
     alt: 'MAHAVITARAN (Maharashtra State Electricity Distribution Co. Ltd.) logo',
     width: 520,
     height: 235,
-    sizeClass: 'w-[210px] sm:w-[245px] h-auto max-h-[100px] sm:max-h-[114px]',
+    sizeClass: 'w-[165px] sm:w-[245px] h-auto max-h-[82px] sm:max-h-[114px]',
   },
 ];
 
@@ -54,7 +54,7 @@ function LogoTrack({ duplicate = false }: { duplicate?: boolean }) {
       {ORGANISATIONS.map((org) => (
         <div
           key={`${org.name}-${duplicate ? 'dup' : 'primary'}`}
-          className="w-[250px] sm:w-[295px] h-[148px] sm:h-[172px] shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-xs px-6 py-5 flex items-center justify-center"
+          className="w-[210px] sm:w-[295px] h-[126px] sm:h-[172px] shrink-0 bg-white rounded-2xl border border-slate-200/90 shadow-xs px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-center"
         >
           <Image
             src={org.logo}
